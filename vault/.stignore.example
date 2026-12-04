@@ -1,0 +1,4 @@
+// Obsidian window layout is per machine, so it is not synced.
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+(?d).DS_Store

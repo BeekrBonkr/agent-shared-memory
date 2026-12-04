@@ -1,0 +1,9 @@
+[Unit]
+Description=Mount the shared notes SMB share via GVFS
+After=graphical-session.target gvfs-daemon.service
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/mount-llm-share
+TimeoutStartSec=6min

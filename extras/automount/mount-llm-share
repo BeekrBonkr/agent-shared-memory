@@ -1,0 +1,13 @@
+#!/bin/bash
+# Mount the SMB share through GVFS (credentials come from the GNOME keyring).
+# Retries for a while so it survives slow network or VPN startup.
+URI="smb://my-nas.local/shared/"
+DIR="/run/user/$(id -u)/gvfs/smb-share:server=my-nas.local,share=shared"
+for i in $(seq 1 20); do
+    if [ -d "$DIR/Obsidian" ]; then exit 0; fi
+    gio mount "$URI" </dev/null >/dev/null 2>&1
+    [ -d "$DIR/Obsidian" ] && { echo "mounted $URI"; exit 0; }
+    sleep 15
+done
+echo "could not mount $URI" >&2
+exit 1

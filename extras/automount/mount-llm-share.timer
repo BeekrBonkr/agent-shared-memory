@@ -1,0 +1,10 @@
+[Unit]
+Description=Keep the shared notes SMB share mounted
+PartOf=graphical-session.target
+
+[Timer]
+OnActiveSec=10s
+OnUnitInactiveSec=5min
+
+[Install]
+WantedBy=graphical-session.target
